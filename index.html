@@ -354,9 +354,9 @@ const PREP=[
  {g:"🧳 기타",items:["여권 (디즈니 입장에도 필요)","인천공항 T1 집합 시간 정하기 (12/11 23:30 출발)","디즈니 불꽃놀이 시간 확인","난징동루 · 우캉루 · 신천지 가고 싶은 매장 정리","이심(eSIM) 구매 · 설치","짐 무게 15kg 넘지 않게 (가는 편 · 오는 편 모두)"]}
 ];
 const COSTS=[{n:"항공권",per:308187},{n:"숙소",per:263227,total:1052910},{n:"공항 픽업·샌딩",per:29960,total:119838},{n:"여행자 보험",per:5410,total:21650},{n:"황푸강 유람선",per:23661,total:94644},{n:"디즈니랜드",per:175400}];
-const POOL=400000;
+const POOL=402970;
 const SPENT=[{d:"12/8",n:"여행용 필터 샤워기",amt:29512}];
-const CNY=7888;const CNY_SPENT=[];
+const CNY=7948;const CNY_SPENT=[];
 const PEOPLE=[{name:"방수민",owe:[]},{name:"최소희",owe:[]},{name:"이혜정",owe:[]},{name:"박주은",me:true,owe:[]}];
 const VOUCHERS=[
  {id:"disney",title:"상하이 디즈니랜드",sub:"1일 티켓 + 프리미어 액세스 세트 A · 12/14(월)",who:"4명 전부 (QR 하나)",no:"●●●●●●●●",img:"v/placeholder.svg",from:"Klook"}
@@ -450,7 +450,7 @@ $("#people").innerHTML=PEOPLE.map(p=>{const amt=n=>(p.fix&&p.fix[n])??perOf(n);c
  ${p.me?`<ul><li><span>내 몫 (여행 경비 + 공금)</span></li></ul>`:due?`<ul>${p.owe.map(n=>`<li><span>${esc(n)}</span><span>${won(amt(n))}</span></li>`).join("")}</ul>`:`<ul><li><span>공금 포함 전액 완료</span><span>${won(p.total??trip+POOL)}</span></li></ul>`}</div>`}).join("");
 $("#stag").textContent=left?"남은 금액 "+won(left):"정산 끝!";
 {const used=SPENT.reduce((a,s)=>a+s.amt,0);
-$("#pool").innerHTML=`<tr class="pool"><td></td><td>공금 총액 (40만원 × 4명)</td><td>${won(POOL*4)}</td></tr>`
+$("#pool").innerHTML=`<tr class="pool"><td></td><td>공금 총액 (402,970원 × 4명)</td><td>${won(POOL*4)}</td></tr>`
  +SPENT.map(s=>`<tr><td>${esc(s.d)}</td><td>${esc(s.n)}</td><td>−${won(s.amt)}</td></tr>`).join("")
  +`<tr class="sum"><td></td><td>남은 공금</td><td>${won(POOL*4-used)}</td></tr>`
  +`<tr class="pool"><td></td><td>↳ 위안화로 충전 (1위안 ≈ ${((POOL*4-used)/CNY).toFixed(1)}원)</td><td>${CNY.toLocaleString("ko-KR")}위안</td></tr>`
